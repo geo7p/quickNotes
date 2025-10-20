@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Quick Notes App</title>
+        <style>
+            html, body {
+                background: linear-gradient(180deg, #aaaaaa, #00aaaa);
+                margin: 0;
+                padding: 0;
+                width: 100vw;
+                height: 100vh;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+            }
+            .home-frame {
+                width: 90%;
+                height: 95%;
+
+                border-radius: 50px;
+                box-shadow: 0 0 20px black;
+
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .navbar {
+                width: 90%;
+                height: 50px;
+
+                border-radius: 20px;
+                box-shadow: 0 20px 50px black;
+
+                margin-top: 10px;
+                margin-bottom: 10px;
+
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+                align-items: center;
+            }
+
+            .logo {
+                font-family: "Gotham";
+            }
+
+            .search-bar {
+                width: 60%;
+                height: 75%;
+
+                border-radius: 50px;
+                box-shadow: 0 0 20px black;
+            }
+
+            .content {
+                width: 90%;
+                height: 500px;
+
+                border-radius: 20px;
+                box-shadow: 0 20px 50px black;
+
+                margin-top: 10px;
+            }
+
+            button {
+                background: none;
+
+                border-radius: 50px;
+                border:none;
+                box-shadow: 0 0 20px black;
+
+                font-family: "Gotham";
+            }
+            .welcome {
+                border-radius: 50px;
+                box-shadow: 0 20px 50px black;
+                width: 150px;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+
+                text-align: center;
+                font-family: "Gotham Black";
+                text-align: center;
+
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+            .container {
+                width: 90%;
+                height: 80%;
+
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+            }
+
+            .left-container {
+                width: 30%;
+                height: 500px;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+            }
+
+            .filter {
+                width: 100%;
+                height: 40%;
+
+                border-radius: 20px;
+                box-shadow: 0 20px 50px black;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+
+                font-family: "Gotham";
+            }
+
+            .filter-title {
+                font-family: "Gotham Black";
+            }
+
+            .tag-container {
+                width: 100%;
+                height: 40%;
+
+                border-radius: 20px;
+                box-shadow: 0 20px 50px black;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+
+                font-family: "Gotham";
+            }
+
+            .right-container {
+                width: 60%;
+                height: 100%;
+
+                border-radius: 20px;
+                box-shadow: 0 20px 50px black;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+            }
+
+            .notes-container {
+                width: 90%;
+                height: 75%;
+
+                border-radius: 20px;
+                box-shadow: 0 20px 50px black;
+
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+                align-items: center;
+                flex-wrap: wrap;
+
+                overflow-y: scroll;
+            }
+
+            .note {
+                width: 90%;
+                height: 40%;
+                border-radius: 20px;
+                box-shadow: 0 20px 50px black;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+
+            .noteTitle{
+                width: 90%;
+                height: 20px;
+
+                font-family: "Gotham Black";
+                font-size: 30px;
+                text-align: center;
+                margin-top: 5px;
+            }
+
+            .noteSubtitle {
+                font-family: "Gotham";
+                font-size: 20px;
+
+                margin-top: 5px;
+                margin-bottom: 5px;
+            }
+
+            hr {
+                width: 100%;
+            }
+
+            .noteContent {
+                width: 90%;
+                height: 50%;
+
+                font-family: "Gotham";
+                font-size: 20px;
+
+                overflow-y: scroll;
+                overflow-x: hidden;
+
+                white-space: normal;
+                word-wrap: break-word;
+            }
+
+            .error-text {
+                font-family: "Gotham Black";
+            }
+
+            .filter-form {
+                width: 90%;
+                height: 60%;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+            }
+
+            .field {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+            }
+
+            input {
+                background: none;
+                border: 2px solid black;
+                border-radius: 20px;
+            }
+
+            .buttons {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+                align-items: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class = "home-frame">
+            <div class = "navbar">
+                <div class = "logo">
+                    quickNotes
+                </div>
+                <div class = "search-bar">
+
+                </div>
+                <div class = "logOut">
+                    <form th:action="@{/logout}" method = "post">
+                        <button type = "submit">Log Out!</button>
+                    </form>
+                </div>
+                <div class = "deleteUser">
+                    <form th:action = "@{/deleteUser/{userId}(userId = ${userLoggedIn.id})}" method = "post">
+                        <button type = "submit">Delete user</button>
+                    </form>
+                </div>
+            </div>
+            <div class = "welcome" th:text="'Welcome, ' + ${userLoggedIn.username} + '!'"></div>
+            <div class = "container">
+                <div class = "left-container">
+                    <div class = "filter">
+                        <div class = "filter-title">Filter</div>
+                        <div class = "filter-form">
+                            <form class = "filter-form" th:action = "@{/filter}" method = "post">
+                                <div class = "field">
+                                    <label for = "filterTitle">Title:</label>
+                                    <input type="text" id = "filterTitle" name = "filterTitle">
+                                </div>
+                                <div class = "field">
+                                    <label for = "filterSubtitle">Subtitle:</label>
+                                    <input type="text" id = "filterSubtitle" name = "filterSubtitle">
+                                </div>
+                                <div class = "field">
+                                    <label for = "filterContent">Content:</label>
+                                    <input type="text" id = "filterContent" name = "filterContent">
+                                </div>
+                                <br>
+                                <button type = "submit">Filter!</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class = "tag-container">
+                        <div class = "tag-title">Tags:</div>
+                    </div>
+                </div>
+
+                <div class = "right-container">
+                    <form th:action = "@{/createNotePost}" method = "post">
+                        <button type = "submit">Add note!</button>
+                    </form>
+                    <div class = "notes-container">
+                        <div class = "error-text" th:text="${errorText}"></div>
+                        <div class = "note" th:each = "note : ${allNotes}">
+                            <div class = "noteTitle" th:text = "${note.title}"></div>
+                            <div class = "noteSubtitle" th:text = "${note.subtitle}"></div>
+                            <hr>
+                            <div class = "noteContent" th:text = "${note.content}"></div>
+                            <div class = "buttons">
+                                <form th:action = "@{/deleteNote/{id}(id = ${note.id})}" method = "post">
+                                    <button type = "submit">Delete note</button>
+                                </form>
+                                <form th:action = "@{/updateNote/{id}(id = ${note.id})}">
+                                    <button type = "submit">Update note</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
