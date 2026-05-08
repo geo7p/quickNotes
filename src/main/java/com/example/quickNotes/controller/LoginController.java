@@ -51,7 +51,7 @@ public class LoginController {
             k = -1;
         } else {
             for(User u : allUsers) {
-                if(!u.getUsername().equals(username) && !u.getPassword().equals(password)) {
+                if(u.getUsername().equals(username) && u.getPassword().equals(password)) {
                     k = 1;
                 }
             }
